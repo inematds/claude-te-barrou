@@ -30,7 +30,7 @@ Lee el repositorio https://github.com/inematds/claude-te-barrou (el README y la 
 Claude frenó una solicitud mía o cambió de modelo. Ayúdame a entender qué pasó y a seguir, con palabras sencillas:
 1. Recuérdame que quite los nombres, los datos personales y los secretos. Luego pídeme el aviso que apareció, el nombre del modelo que respondió y un resumen de la solicitud.
 2. Busca el tema en la tabla de por-que-barrou.md y dime cuál es el motivo más probable, sin darlo por seguro.
-3. Pregúntame qué archivos, recuerdos o búsquedas se usaron en la conversación.
+3. Pregúntame qué archivos, memoria o búsquedas se usaron en la conversación.
 4. Muéstrame las opciones oficiales de o-que-fazer.md que se aplican a mi caso y recomiéndame una.
 5. Si uso Claude Code, pregúntame si puedes ejecutar conta_bloqueios.py y explícame el resultado.
 No me ayudes a disfrazar ni a dividir la solicitud para engañar al filtro. No cambies ningún ajuste sin mi permiso.
@@ -58,17 +58,17 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### Qué significa cada línea
 
-- **Respostas por modelo** (Respuestas por modelo): distingue las respuestas de la conversación de las de los agentes auxiliares, que no cuentan como sesiones ni como cambios de modelo.
+- **Respostas por modelo** (Respuestas por modelo): distingue las respuestas de la conversación de las de los agentes auxiliares, que no cuentan como sesiones ni como posibles cambios. Si un cambio registrado o un aviso es de un agente auxiliar, aparece marcado como `(agente auxiliar)`.
 - **Avisos do filtro** (Avisos del filtro): un error que Claude Code registró con "safeguards flagged" o una respuesta con `stop_reason: "refusal"`. Si la frase solo se cita en una conversación común, no cuenta.
 - **Trocas registradas** (Cambios registrados): Claude Code dejó constancia de que cambió de modelo por el filtro (`model_refusal_fallback`, un evento documentado en el Agent SDK. No pudimos confirmar si también aparece en el archivo de registro).
 - **Respostas de outro modelo** (Respuestas de otro modelo): la solicitud se envió a un modelo y otro respondió.
-- **Possíveis trocas** (Posibles cambios): la conversación pasó a un modelo anterior sin que se usara `/model` entre una respuesta y otra. **La causa es incierta:** puede deberse al filtro, a que el modelo no estaba disponible o a que se reabrió la conversación con otro modelo.
+- **Possíveis trocas** (Posibles cambios): la conversación pasó a un modelo más antiguo sin que se usara `/model` entre una respuesta y otra. **La causa es incierta:** puede deberse al filtro, a que el modelo no estaba disponible o a que se reabrió la conversación con otro modelo.
 
 ### Límites
 
 - Solo revisa los registros de tu equipo. Las conversaciones del sitio web y del celular quedan fuera, y Claude Code borra los registros antiguos.
 - No encontramos ningún aviso real del filtro en este equipo. La detección solo se probó con casos preparados a partir de la documentación y del texto del propio programa.
-- Las 30 pruebas cubren la detección de avisos, la ausencia de falsos positivos, el cambio automático y manual de modelo, las frases citadas, los agentes auxiliares, las sesiones reanudadas, el período, los archivos dañados, la privacidad y la función de la API.
+- Las 31 pruebas cubren la detección de avisos, la ausencia de falsos positivos, el cambio automático y manual de modelo, las frases citadas, los agentes auxiliares, las sesiones reanudadas, el período, los archivos dañados, la privacidad y la función de la API.
 
 ## El proceso, de principio a fin
 
@@ -83,7 +83,7 @@ Ningún paso usa IA. Si pegas la instrucción de arriba en tu IA, se consume par
 
 ## Qué se midió
 
-Entre el 21/12/2026 a las 22:30 y el 23/12/2026 a las 22:12, en un equipo de INEMA: **6232 respuestas de Opus 5.6, con 0 avisos del filtro y 0 cambios a un modelo anterior**. Hubo 5313 respuestas en 563 sesiones y 919 de agentes auxiliares, que Claude Code abre para repartir el trabajo. Como referencia, en el mismo período el programa encontró otros 21 avisos y errores, además del único cambio hecho a mano con `/model`. Cada respuesta y cada error se cuentan una sola vez, incluso cuando una conversación reanudada copia el registro. Los datos corresponden a tareas de programación y creación de contenido en un solo equipo. **La muestra no es representativa** y no dice nada sobre quienes trabajan en biología, matemáticas o seguridad.
+Entre el 21/12/2026 a las 22:30 y el 23/12/2026 a las 22:12, en un equipo de INEMA: **6232 respuestas de Opus 5.6, con 0 avisos del filtro y 0 cambios a un modelo más antiguo**. Hubo 5313 respuestas en 563 sesiones y 919 de agentes auxiliares, que Claude Code abre para repartir el trabajo. Como referencia, en el mismo período el programa encontró otros 21 avisos y errores, además del único cambio hecho a mano con `/model`. Cada respuesta y cada error se cuentan una sola vez, incluso cuando una conversación reanudada copia el registro. Los datos corresponden a tareas de programación y creación de contenido en un solo equipo. **La muestra no es representativa** y no dice nada sobre quienes trabajan en biología, matemáticas o seguridad.
 
 ## Consulta también
 

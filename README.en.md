@@ -58,17 +58,17 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### What each line means
 
-- **Respostas por modelo (Responses by model):** lists conversation responses separately from subagent responses. Subagent responses are excluded from session and model switch counts.
+- **Respostas por modelo (Responses by model):** lists conversation responses separately from subagent responses. Subagent responses don’t count as sessions or as possible switches. If a subagent’s logged switch or notice appears, it is labeled `(agente auxiliar)`, meaning subagent.
 - **Avisos do filtro (Filter warnings):** counts errors Claude Code logged with “safeguards flagged” or responses with `stop_reason: "refusal"`. Quoting the phrase in a regular conversation won’t increment the count.
 - **Trocas registradas (Logged model switches):** Claude Code recorded a switch triggered by the filter (`model_refusal_fallback`, an event documented in the Agent SDK). We couldn’t confirm whether Claude Code also writes that event to the log file.
 - **Respostas de outro modelo (Responses from a different model):** one model received the prompt and another returned the response.
-- **Possíveis trocas (Possible model switches):** the conversation switched to an earlier model without a `/model` command in between. **Several things could explain this:** the filter, the model being unavailable, or the conversation being reopened with a different model.
+- **Possíveis trocas (Possible model switches):** the conversation switched to an older model without a `/model` command in between. **Several things could explain this:** the filter, the model being unavailable, or the conversation being reopened with a different model.
 
 ### Limitations
 
 - The program reads logs from this computer only. Web and mobile conversations are outside its scope, and Claude Code deletes old logs.
 - We found no actual filter warnings on this machine. We tested detection using only simulated cases based on the documentation and the program’s own text.
-- The 30 tests cover detection when a warning is present, false positives, automatic switches, manual switches, quoted warnings, subagents, resumed sessions, time ranges, malformed files, privacy, and the API function.
+- The 31 tests cover detection when a warning is present, false positives, automatic switches, manual switches, quoted warnings, subagents, resumed sessions, time ranges, malformed files, privacy, and the API function.
 
 ## The process from start to finish
 
@@ -83,7 +83,7 @@ None of these steps uses AI. If you paste the prompt above into your AI tool, it
 
 ## What we measured
 
-From 10:30 p.m. on December 21, 2026, to 10:12 p.m. on December 23, 2026, on one INEMA machine, we recorded **6,232 responses from Opus 5.6, with 0 filter warnings and 0 switches to an earlier model**. Of those, 5,313 were responses across 563 sessions and 919 came from subagents Claude Code starts to divide up the work. For comparison, the program found 21 other warnings and errors over the same period and the one manual switch made with `/model`. Each response and each error count once, even when resuming a conversation copies the log entry. The data covers coding and content work on one machine. **The sample is too narrow to generalize**, and it gives no insight into what people working in biology, mathematics, or security experience.
+From 10:30 p.m. on December 21, 2026, to 10:12 p.m. on December 23, 2026, on one INEMA machine, we recorded **6,232 responses from Opus 5.6, with 0 filter warnings and 0 switches to an older model**. Of those, 5,313 were responses across 563 sessions and 919 came from subagents Claude Code starts to divide up the work. For comparison, the program found 21 other warnings and errors over the same period and the one manual switch made with `/model`. Each response and each error count once, even when resuming a conversation copies the log entry. The data covers coding and content work on one machine. **The sample is too narrow to generalize**, and it gives no insight into what people working in biology, mathematics, or security experience.
 
 ## See also
 

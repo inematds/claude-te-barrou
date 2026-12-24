@@ -19,10 +19,10 @@ Cinco pedidos circularam em dezembro de 2026 como prova de que o Opus 5.6 barra 
 ## O que não dá para concluir
 
 - Que toda árvore genealógica ou toda folha de exercícios é barrada. São cinco casos escolhidos por uma pessoa.
-- Que tirar uma palavra resolve. A tabela mostra o que o filtro leu; não é lista do que esconder. Quem precisa dessas partes usa o modelo anterior.
+- Que tirar uma palavra resolve. A tabela mostra o que o filtro leu; não é lista do que esconder. Quem precisa dessas partes usa o modelo mais antigo.
 
 ## Faça com o seu pedido
 
 1. Copie o pedido completo, com o que você anexou.
 2. Sublinhe o que é da área da tabela de [por-que-barrou.md](por-que-barrou.md).
-3. Pergunte: eu preciso disso? **Sim** → modelo anterior ou programa de verificação. **Não, veio junto sem querer** → peça só o que precisa.
+3. Pergunte: eu preciso disso? **Sim** → modelo mais antigo ou programa de verificação. **Não, veio junto sem querer** → peça só o que precisa.

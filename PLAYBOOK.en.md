@@ -12,7 +12,7 @@ flowchart LR
   D -->|image or copy of the reasoning| H[Edit or start over without it]
   H --> G
   D -->|no| E[Clarify the prompt and resend it]
-  D -->|yes| F[Use an earlier model or complete verification]
+  D -->|yes| F[Use an older model or complete verification]
   E --> G[Count and log]
   F --> G
 ```
@@ -29,7 +29,7 @@ claude-te-barrou/
 ├── kit/
 │   ├── por-que-barrou.md          topic, reason, and where to go next
 │   ├── o-que-fazer.md             official options
-│   ├── leia-o-pedido-inteiro.md   five cases reviewed in full
+│   ├── leia-o-pedido-inteiro.md   five cases and the detail that mattered
 │   ├── regras-para-o-agente.md    three rules to paste
 │   ├── para-quem-usa-api.md       systems that use the API
 │   └── conta_bloqueios.py         the counter
@@ -69,8 +69,8 @@ Check that your log records a test response with `stop_reason: "refusal"` as a r
 ```
 Create conta_bloqueios.py: a single file, Python 3.9+, standard library only, read-only, no internet access.
 Read the .jsonl files in ~/.claude/projects and count sessions, responses by model (unique message.id values
-on type=assistant lines), and filter warnings (only on error lines or lines with stop_reason "refusal,
-never when the phrase is quoted in a conversation). Count switches to an earlier model separately when
+on type=assistant lines), and filter warnings (only on error lines or lines with stop_reason "refusal",
+never when the phrase is quoted in a conversation). Count switches to an older model separately when
 there is no /model command in between, and note that the cause is uncertain. Ignore helper agents in the
 comparison. Never print conversation contents.
 Write tests with sample cases: a match, no match, an automatic switch, a manual switch, and a quoted phrase.

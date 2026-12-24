@@ -29,7 +29,7 @@ claude-te-barrou/
 ├── kit/
 │   ├── por-que-barrou.md          tema, motivo y destino
 │   ├── o-que-fazer.md             las opciones oficiales
-│   ├── leia-o-pedido-inteiro.md   cinco casos leídos de principio a fin
+│   ├── leia-o-pedido-inteiro.md   cinco casos y el detalle que pesó
 │   ├── regras-para-o-agente.md    tres reglas para pegar
 │   ├── para-quem-usa-api.md       sistemas que usan la API
 │   └── conta_bloqueios.py         el contador
@@ -70,7 +70,7 @@ Comprueba que una respuesta de prueba con `stop_reason: "refusal"` quede registr
 Crea conta_bloqueios.py: un solo archivo, Python 3.9+, solo la biblioteca estándar, solo lectura y sin acceso a internet.
 Lee los archivos .jsonl de ~/.claude/projects y cuenta las sesiones, las respuestas por modelo (message.id único en líneas
 type=assistant) y los avisos del filtro (solo en líneas de error o con stop_reason "refusal", excluyendo las frases citadas
-en una conversación). Cuenta por separado los cambios a un modelo anterior sin un /model de por medio e indica que la causa
+en una conversación). Cuenta por separado los cambios a un modelo más antiguo sin un /model de por medio e indica que la causa
 es incierta. Excluye a los agentes auxiliares de la comparación. Nunca imprimas el contenido de las conversaciones.
 Escribe pruebas con datos preparados para estos casos: hay coincidencias, no hay coincidencias, cambio automático, cambio manual y frase citada.
 ```

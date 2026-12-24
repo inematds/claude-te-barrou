@@ -12,7 +12,7 @@ O que ele conta:
   aviso do filtro   erro gravado pelo Claude Code com "safeguards flagged", ou resposta com stop_reason "refusal"
   troca registrada  o Claude Code gravou que trocou por causa do filtro (model_refusal_fallback)
   outro modelo      o pedido foi para um modelo e a resposta veio de outro (requestedModel diferente de model)
-  possível troca    duas respostas seguidas, a segunda num modelo anterior, sem /model no meio. A causa não é certa.
+  possível troca    duas respostas seguidas, a segunda num modelo mais antigo, sem /model no meio. A causa não é certa.
 """
 import argparse
 import json
@@ -116,7 +116,7 @@ def contar(pasta, desde=None, ate=None):
                 repetida = uuid is not None and uuid in uuids      # conversa retomada copia linhas antigas
                 if uuid:
                     uuids.add(uuid)
-                marca = {"quando": t.isoformat() if t else None, "sessao": sessao}
+                marca = {"quando": t.isoformat() if t else None, "sessao": sessao, "auxiliar": ajudante}
 
                 if troca_a_mao(d):
                     a_mao = True
@@ -186,9 +186,13 @@ def relatorio(r, desde, ate):
                  + (f" + {br(aux)} de agentes auxiliares" if aux else ""))
     if not r["respostas"]:
         s.append("  nenhuma")
-    s += ["", f"Avisos do filtro:            {br(len(r['avisos']))}",
-          f"Trocas registradas:          {br(len(r['trocas_registradas']))}",
-          f"Respostas de outro modelo:   {br(len(r['outro_modelo']))}",
+
+    def conta(chave):
+        n, aux = len(r[chave]), sum(x["auxiliar"] for x in r[chave])
+        return br(n) + (f"   ({br(aux)} de agentes auxiliares)" if aux else "")
+    s += ["", f"Avisos do filtro:            {conta('avisos')}",
+          f"Trocas registradas:          {conta('trocas_registradas')}",
+          f"Respostas de outro modelo:   {conta('outro_modelo')}",
           f"Possíveis trocas:            {br(len(r['possiveis_trocas']))}   (sem /model no meio; a causa não é certa)",
           "", "Para comparar:",
           f"  outros avisos e erros:     {br(r['outros_erros'])}   (limite de uso, conexão…)",
@@ -199,7 +203,7 @@ def relatorio(r, desde, ate):
             s += ["", titulo + ":"]
             for x in r[chave][:20]:
                 q = local(datetime.fromisoformat(x["quando"])) if x["quando"] else "sem data"
-                s.append(f"  {q}  sessão {x['sessao']}  {x['de'] or '?'} → {x['para'] or '?'}")
+                s.append(f"  {q}  sessão {x['sessao']}  {x['de'] or '?'} → {x['para'] or '?'}{'  (agente auxiliar)' if x['auxiliar'] else ''}")
             if len(r[chave]) > 20:
                 s.append(f"  … e mais {len(r[chave]) - 20} (use --json)")
     if r["linhas_ilegiveis"]:

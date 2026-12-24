@@ -12,7 +12,7 @@ flowchart LR
   D -->|imagem ou cópia do raciocínio| H[Editar ou recomeçar sem isso]
   H --> G
   D -->|não| E[Explicar melhor e reenviar]
-  D -->|sim| F[Modelo anterior ou verificação]
+  D -->|sim| F[Modelo mais antigo ou verificação]
   E --> G[Contar e registrar]
   F --> G
 ```
@@ -70,7 +70,7 @@ Conferência: uma resposta de teste com `stop_reason: "refusal"` aparece no seu 
 Crie conta_bloqueios.py: um arquivo, Python 3.9+, só biblioteca padrão, só leitura, sem internet.
 Ele lê os .jsonl de ~/.claude/projects e conta sessões, respostas por modelo (message.id único em linhas
 type=assistant) e avisos do filtro (só em linha de erro ou com stop_reason "refusal", nunca frase citada
-numa conversa). Conte à parte as trocas para modelo anterior sem /model no meio e diga que a causa não é
+numa conversa). Conte à parte as trocas para modelo mais antigo sem /model no meio e diga que a causa não é
 certa. Ignore agentes auxiliares na comparação. Nunca imprima o conteúdo das conversas.
 Escreva testes com casos plantados: acha, não acha, troca automática, troca à mão e frase citada.
 ```

@@ -32,6 +32,13 @@ class Trocas(unittest.TestCase):
         r = roda([resp(O56), ev, resp(O55)])
         self.assertEqual((self.pares(r, "trocas_registradas"), r["possiveis_trocas"]), ([(O56, O55)], []))
 
+    def test_troca_registrada_de_agente_auxiliar_vem_marcada(self):
+        ev = {"type": "system", "subtype": "model_refusal_fallback", "uuid": uid(), "timestamp": "2026-12-22T10:00:00Z", "original_model": O56, "fallback_model": O55}
+        t = cb.relatorio(roda([resp(O56), ev, resp(O55)], sub=True), None, None)
+        self.assertIn("Trocas registradas:          1   (1 de agentes auxiliares)", t)
+        self.assertIn("(agente auxiliar)", t)
+        self.assertNotIn("(1 de agentes auxiliares)", cb.relatorio(roda([resp(O56), ev, resp(O55)]), None, None))
+
     def test_resposta_de_outro_modelo(self):
         self.assertEqual(self.pares(roda([resp(O55, pedido=O56)]), "outro_modelo"), [(O56, O55)])
 

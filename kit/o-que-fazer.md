@@ -16,8 +16,8 @@
 |---|---|
 | A resposta do outro modelo resolveu | Siga com ele. Nada a fazer |
 | O pedido estava vago ou trazia material que não era preciso | Edite a mensagem: diga para que serve, o que você quer receber, e anexe só o que a tarefa usa. A empresa diz que editar "costuma ajudar" |
-| O trabalho é mesmo da área filtrada | Use o modelo anterior para essa parte. É o caminho que a empresa oferece |
-| Você acabou essa parte e quer o 5.6 em outro assunto | Abra uma **conversa nova**. Na mesma conversa, o modelo anterior fica até o fim; se você voltar ao 5.6 ali, o pedido marcado continua na conversa e pode cair de novo |
+| O trabalho é mesmo da área filtrada | Use o modelo mais antigo para essa parte. É o caminho que a empresa oferece |
+| Você acabou essa parte e quer o 5.6 em outro assunto | Abra uma **conversa nova**. Na mesma conversa, o modelo mais antigo fica até o fim; se você voltar ao 5.6 ali, o pedido marcado continua na conversa e pode cair de novo |
 | Foi engano | "Send feedback" no Claude, `/feedback` no Claude Code. Lembre que o feedback enviado pode ser usado para melhorar modelos |
 | Você trabalha com defesa em segurança digital | [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program). Não libera o filtro de matemática e criptografia |
 | Sua organização pesquisa biologia | [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program). O pedido é da organização |
