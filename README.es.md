@@ -36,6 +36,26 @@ Claude frenó una solicitud mía o cambió de modelo. Ayúdame a entender qué p
 No me ayudes a disfrazar ni a dividir la solicitud para engañar al filtro. No cambies ningún ajuste sin mi permiso.
 ```
 
+## Qué incluye el kit
+
+Este kit te ayuda a identificar la causa más probable por la que Claude bloqueó una solicitud o cambió de modelo, y a elegir una opción oficial para retomar el trabajo. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Tabla de los motivos (en portugués)](kit/por-que-barrou.md)**: muestra los temas que busca el filtro, qué pasa en cada caso y qué puedes seguir haciendo.
+- **[Opciones oficiales (en portugués)](kit/o-que-fazer.md)**: te muestra qué opción oficial tienes en cada caso y te ayuda a decidir si prefieres que Claude cambie de modelo automáticamente o te pregunte antes.
+- **[Plantilla para explicar la solicitud (en portugués)](kit/o-que-fazer.md)**: te da un texto con espacios para completar en el que puedes explicar tu objetivo, quién usará el resultado y qué quieres recibir.
+- **[Contador de avisos y cambios de modelo](kit/conta_bloqueios.py)**: lee los registros de Claude Code en tu computadora y cuenta los avisos y los cambios de modelo sin mostrar las conversaciones.
+- **[Tres reglas para tu agente (en portugués)](kit/regras-para-o-agente.md)**: le pide a la IA que te avise si un filtro interrumpe un paso o si se reduce el alcance de la tarea. El filtro sigue funcionando igual.
+- **[Guía para quienes mantienen un sistema (en portugués)](kit/para-quem-usa-api.md)**: explica cómo detectar las solicitudes rechazadas cuando la API (la conexión entre programas) responde sin indicar un error, con ejemplos de código e información sobre costos.
+
+**Qué más incluye**
+
+- **[Cinco casos explicados (en portugués)](kit/leia-o-pedido-inteiro.md)**: resume cinco solicitudes que probó otra persona y señala el fragmento que explica por qué el filtro marcó cada una.
+- **[Playbook](PLAYBOOK.es.md)**: te guía desde el aviso en pantalla hasta retomar el trabajo, con pasos que puedes verificar y una solicitud lista para pedirle a la IA que cree el contador.
+- **[Pruebas del contador](testes)**: comprueba con casos ficticios que el contador detecta los avisos y solo cuenta los eventos que corresponden.
+- **[Lista de fuentes (en portugués)](FONTES.md)**: reúne las páginas oficiales consultadas e identifica qué información viene de otras fuentes.
+
 ---
 
 ## Instalación técnica

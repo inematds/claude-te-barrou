@@ -36,6 +36,26 @@ O Claude barrou um pedido meu ou trocou de modelo. Me ajude a entender e a conti
 Não me ajude a disfarçar ou fatiar o pedido para enganar o filtro. Não mude nenhum ajuste sem o meu sim.
 ```
 
+## O que vem no kit
+
+Este kit serve para você descobrir o motivo provável de o Claude ter barrado um pedido ou trocado de modelo e escolher uma saída oficial para seguir com o trabalho. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Tabela dos motivos](kit/por-que-barrou.md)**: mostra os assuntos que o filtro procura, o que acontece em cada um e o que segue liberado.
+- **[Saídas oficiais](kit/o-que-fazer.md)**: liga cada situação a uma saída oficial e ajuda a decidir se o Claude troca de modelo sozinho ou pergunta a você antes.
+- **[Modelo para explicar o pedido](kit/o-que-fazer.md)**: dá um texto com lacunas para você dizer o objetivo, quem vai usar e o que quer receber.
+- **[Contador de avisos e trocas](kit/conta_bloqueios.py)**: lê os registros do Claude Code neste computador e conta avisos e trocas, sem mostrar as conversas.
+- **[Três regras para o seu agente](kit/regras-para-o-agente.md)**: pede que a IA avise quando um filtro parar um passo ou a tarefa encolher. Não muda o filtro.
+- **[Guia para quem mantém sistema](kit/para-quem-usa-api.md)**: explica como notar a recusa que chega sem erro pela API (ligação entre programas), com código e custos.
+
+**O que vem junto**
+
+- **[Cinco casos explicados](kit/leia-o-pedido-inteiro.md)**: resume cinco pedidos testados por outra pessoa e aponta o trecho que explica a marcação de cada um.
+- **[Playbook](PLAYBOOK.md)**: leva do aviso na tela ao trabalho andando, em passos com conferência, e traz um pedido para a IA criar o contador.
+- **[Testes do contador](testes)**: confere, com casos inventados, se o contador acha os avisos e não conta o que não deve.
+- **[Lista de fontes](FONTES.md)**: reúne as páginas oficiais consultadas e separa o que não vem de fonte oficial.
+
 ---
 
 ## Instalação técnica

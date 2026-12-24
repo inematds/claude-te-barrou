@@ -36,6 +36,26 @@ Claude stopped one of my requests or switched models. Help me understand what ha
 Don’t help me disguise or split up the prompt to bypass the filter. Ask for my approval before changing any settings.
 ```
 
+## What’s in the kit
+
+This kit helps you figure out why Claude likely stopped a response to your prompt or switched models, and choose one of the company’s options so you can get back to work. Here’s what you get:
+
+**What’s in the kit**
+
+- **[Table of reasons (in Portuguese)](kit/por-que-barrou.md)**: shows the topics the filter looks for, what happens for each one, and what’s still allowed.
+- **[The company’s options (in Portuguese)](kit/o-que-fazer.md)**: matches each situation to one of the company’s options and helps you decide whether Claude should switch models automatically or ask you first.
+- **[Template for clarifying your prompt (in Portuguese)](kit/o-que-fazer.md)**: gives you a fill-in-the-blank template to explain your goal, who will use the result, and what you want Claude to provide.
+- **[Warning and model switch counter](kit/conta_bloqueios.py)**: reads the Claude Code logs on this computer and counts warnings and model switches without showing your conversations.
+- **[Three rules for your agent (in Portuguese)](kit/regras-para-o-agente.md)**: asks the AI to tell you if a filter stops a step or the scope of the task shrinks. These rules leave the filter as it is.
+- **[Guide for system maintainers (in Portuguese)](kit/para-quem-usa-api.md)**: explains how to spot a refusal when the API (the connection between programs) returns it without an error, with code examples and costs.
+
+**What else is included**
+
+- **[Five examples explained (in Portuguese)](kit/leia-o-pedido-inteiro.md)**: summarizes five prompts someone else tested and points to the part of each prompt that helps explain why it was flagged.
+- **[Playbook](PLAYBOOK.en.md)**: walks you from seeing a warning on screen to getting back to work, with checks along the way and a ready-to-use prompt for asking the AI to build the counter.
+- **[Counter tests](testes)**: uses made-up cases to check that the counter finds warnings and skips entries it shouldn’t count.
+- **[Source list (in Portuguese)](FONTES.md)**: lists the official pages consulted and identifies information from other sources.
+
 ---
 
 ## Technical setup
