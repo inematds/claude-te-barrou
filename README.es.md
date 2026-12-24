@@ -36,6 +36,14 @@ Claude frenó una solicitud mía o cambió de modelo. Ayúdame a entender qué p
 No me ayudes a disfrazar ni a dividir la solicitud para engañar al filtro. No cambies ningún ajuste sin mi permiso.
 ```
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Leer y contar los avisos en tu computadora no gasta IA. Si le pides ayuda a tu IA, ella gasta el límite del plan que ya tienes. Solo quien mantiene un sistema con la API de Claude paga por uso: consulta el precio en el sitio oficial.
+
+- **🧠 IA:** Lee el kit, señala el motivo probable y recomienda una opción oficial, si pegas la solicitud lista. Esto gasta el límite de tu plan.
+- **⚙️ Programa, sin IA:** El contador lee los registros de Claude Code en tu computadora y cuenta avisos y cambios. No usa internet ni llama a la IA.
+- **🔌 Servicio externo:** Solo para quien ya tiene un sistema con la API de Claude. Cobra por uso, y algunos rechazos también se cobran.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a identificar la causa más probable por la que Claude bloqueó una solicitud o cambió de modelo, y a elegir una opción oficial para retomar el trabajo. Para eso, recibes lo siguiente:

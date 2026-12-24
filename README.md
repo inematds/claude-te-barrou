@@ -36,6 +36,14 @@ O Claude barrou um pedido meu ou trocou de modelo. Me ajude a entender e a conti
 Não me ajude a disfarçar ou fatiar o pedido para enganar o filtro. Não mude nenhum ajuste sem o meu sim.
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Ler e contar os avisos no seu computador não gasta IA. Se você pedir ajuda à sua IA, ela gasta o limite do plano que você já tem. Só quem mantém um sistema com a API do Claude paga por uso: confira o preço no site oficial.
+
+- **🧠 IA:** Lê o kit, aponta o motivo provável e recomenda uma saída oficial, se você colar o pedido pronto. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O contador lê os registros do Claude Code no seu computador e conta avisos e trocas. Não usa internet nem chama IA.
+- **🔌 Serviço externo:** Só para quem já tem um sistema com a API do Claude. Ela cobra por uso, e algumas recusas também são cobradas.
+
 ## O que vem no kit
 
 Este kit serve para você descobrir o motivo provável de o Claude ter barrado um pedido ou trocado de modelo e escolher uma saída oficial para seguir com o trabalho. Para isso, você recebe:

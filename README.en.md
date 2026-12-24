@@ -36,6 +36,14 @@ Claude stopped one of my requests or switched models. Help me understand what ha
 Don’t help me disguise or split up the prompt to bypass the filter. Ask for my approval before changing any settings.
 ```
 
+## How much it costs
+
+The guide and the kit are free. Reading and counting the warnings on your computer doesn't use any AI. If you ask your AI for help, it uses the limit of the plan you already have. Only people who run a system on the Claude API pay per use: check the price on the official website.
+
+- **🧠 AI:** Reads the kit, points out the likely reason, and recommends one of the company's options, if you paste in the ready-made prompt. This uses your plan's limit.
+- **⚙️ Software, no AI:** The counter reads the Claude Code logs on your computer and counts warnings and switches. It doesn't use the internet or call any AI.
+- **🔌 External service:** Only for people who already have a system on the Claude API. It charges per use, and some refusals are charged too.
+
 ## What’s in the kit
 
 This kit helps you figure out why Claude likely stopped a response to your prompt or switched models, and choose one of the company’s options so you can get back to work. Here’s what you get:
