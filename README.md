@@ -1,0 +1,91 @@
+# Claude te Barrou
+
+[![O Claude te barrou? Descubra por que e siga com o trabalho](guia/assets/banner.jpg)](https://inematds.github.io/claude-te-barrou/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## O que é
+
+O Claude barrou um pedido comum ou trocou de modelo no meio da conversa? Este kit gratuito mostra, em minutos, por que aconteceu e o que fazer para o trabalho não parar. Serve para quem usa o Claude no trabalho e não é técnico. Traz uma tabela para achar o motivo, as saídas oficiais e um programa que conta se isso já aconteceu no seu Claude Code. Para ler, não precisa de nada. Para o programa, Python 3.9 ou mais novo. O kit não ensina a enganar o filtro.
+
+## 📖 Guia de uso
+
+Guia completo: **https://inematds.github.io/claude-te-barrou/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · De onde vem: **[FONTES.md](FONTES.md)**
+
+## O kit
+
+| Arquivo | Para quê |
+|---|---|
+| [por-que-barrou.md](kit/por-que-barrou.md) | achar o assunto e o motivo |
+| [o-que-fazer.md](kit/o-que-fazer.md) | escolher a saída |
+| [leia-o-pedido-inteiro.md](kit/leia-o-pedido-inteiro.md) | cinco casos que circularam, lidos por inteiro |
+| [regras-para-o-agente.md](kit/regras-para-o-agente.md) | três regras para o agente avisar quando algo parar |
+| [para-quem-usa-api.md](kit/para-quem-usa-api.md) | recusa com resposta 200, troca, registro e custo |
+| [conta_bloqueios.py](kit/conta_bloqueios.py) | contar avisos e trocas no Claude Code |
+
+## Peça para a sua IA fazer com você
+
+```
+Leia o repositório https://github.com/inematds/claude-te-barrou (README e a pasta kit).
+O Claude barrou um pedido meu ou trocou de modelo. Me ajude a entender e a continuar, em linguagem simples:
+1. Me peça o aviso que apareceu, o nome do modelo que respondeu e um resumo do pedido.
+2. Ache o assunto na tabela de por-que-barrou.md e me diga o motivo provável, sem garantir.
+3. Me pergunte que arquivos, memória ou busca entraram na conversa.
+4. Me mostre as saídas oficiais de o-que-fazer.md que servem para o meu caso e recomende uma.
+5. Se eu uso o Claude Code, pergunte se pode rodar conta_bloqueios.py e me explique o resultado.
+Não me ajude a disfarçar ou fatiar o pedido para enganar o filtro. Não mude nenhum ajuste sem o meu sim.
+```
+
+---
+
+## Instalação técnica
+
+Só o `conta_bloqueios.py` roda no computador. É um arquivo, com a biblioteca padrão do Python 3.9+. Não acessa a internet, não chama IA, não altera nada e não imprime o conteúdo das conversas. Testado em Linux com Python 3.12 em 23/12/2026; Mac e Windows não foram testados.
+
+```bash
+git clone https://github.com/inematds/claude-te-barrou
+cd claude-te-barrou
+bash testes/rodar.sh
+python3 kit/conta_bloqueios.py --dias 7
+```
+
+| Opção | O que faz |
+|---|---|
+| `--dias 30` | muda o período (padrão 7; `0` = tudo) |
+| `--desde 2026-12-21T22:30`, `--ate …` | período exato, na hora do seu computador |
+| `--json` | saída para outro programa |
+| `--pasta <pasta>` | outra pasta de registros (padrão: `~/.claude/projects` ou `CLAUDE_CONFIG_DIR`) |
+
+### O que cada linha quer dizer
+
+- **Avisos do filtro:** erro gravado pelo Claude Code com "safeguards flagged", ou resposta com `stop_reason: "refusal"`. A frase citada numa conversa comum não conta.
+- **Trocas registradas:** o Claude Code gravou que trocou por causa do filtro (`model_refusal_fallback`, evento documentado no Agent SDK; se ele também vai para o arquivo de registro, não pudemos confirmar).
+- **Respostas de outro modelo:** o pedido foi para um modelo e a resposta veio de outro.
+- **Possíveis trocas:** a conversa passou a um modelo anterior sem `/model` no meio. **A causa não é certa:** pode ser o filtro, o modelo indisponível ou a conversa reaberta com outro modelo.
+
+### Limites
+
+- Só vê os registros deste computador. Conversas do site e do celular ficam de fora, e o Claude Code apaga registros antigos.
+- Não encontramos nenhum aviso real do filtro nesta máquina. A detecção foi testada só com casos plantados, feitos a partir da documentação e do texto do próprio programa.
+- Os testes (29) cobrem: acha o aviso, não acha onde não há, troca automática, troca à mão, frase citada, agente auxiliar, sessão retomada, período, arquivo quebrado, privacidade e a função da API.
+
+## O processo, do início ao fim
+
+1. 🧠 **Você** lê o aviso e o nome do modelo que respondeu.
+2. 🧠 **Você** acha o assunto em `kit/por-que-barrou.md`.
+3. 🧠 **Você** escolhe a saída em `kit/o-que-fazer.md`.
+4. ⚙️ **O programa** conta avisos e trocas: `python3 kit/conta_bloqueios.py --dias 7`.
+5. 🧠 **Você** cola as regras de `kit/regras-para-o-agente.md` no seu projeto, se usa um agente.
+6. 🧠 **Quem mantém sistema** segue `kit/para-quem-usa-api.md`.
+
+Nenhum passo usa IA. Se você colar o pedido acima na sua IA, ela gasta a cota do seu plano.
+
+## O que foi medido
+
+Entre 21/12/2026 às 22h30 e 23/12/2026 às 22h07, numa máquina do INEMA: **563 sessões e 6.232 respostas do Opus 5.6, com 0 avisos do filtro e 0 trocas para modelo anterior**. Para comparar, o programa achou no mesmo período 21 outros avisos e erros e a única mudança feita à mão com `/model`. É uso de programação e conteúdo, em uma máquina. **Não é amostra geral** e não diz nada sobre quem trabalha com biologia, matemática ou segurança.
+
+## Veja também
+
+- E se a conta inteira for bloqueada? É outro problema: [Plano B da IA](https://github.com/inematds/plano-b-da-ia).
+
+Projeto independente, sem ligação com a Anthropic. Licença MIT.
