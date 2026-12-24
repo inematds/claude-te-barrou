@@ -66,7 +66,7 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### Limitations
 
-- The program reads logs from this computer only. Web and mobile conversations are outside its scope, and Claude Code deletes old logs.
+- The program reads logs from this computer only. Web and mobile conversations are outside its scope, and Claude Code deletes old logs. Automated sessions started with `--no-session-persistence` leave no log, so they aren’t counted either.
 - We found no actual filter warnings on this machine. We tested detection using only simulated cases based on the documentation and the program’s own text.
 - The 31 tests cover detection when a warning is present, false positives, automatic switches, manual switches, quoted warnings, subagents, resumed sessions, time ranges, malformed files, privacy, and the API function.
 
@@ -83,7 +83,7 @@ None of these steps uses AI. If you paste the prompt above into your AI tool, it
 
 ## What we measured
 
-From 10:30 p.m. on December 21, 2026, to 10:12 p.m. on December 23, 2026, on one INEMA machine, we recorded **6,232 responses from Opus 5.6, with 0 filter warnings and 0 switches to an older model**. Of those, 5,313 were responses across 563 sessions and 919 came from subagents Claude Code starts to divide up the work. For comparison, the program found 21 other warnings and errors over the same period and the one manual switch made with `/model`. Each response and each error count once, even when resuming a conversation copies the log entry. The data covers coding and content work on one machine. **The sample is too narrow to generalize**, and it gives no insight into what people working in biology, mathematics, or security experience.
+From 10:30 p.m. on December 21, 2026, to 10:12 p.m. on December 23, 2026, on one INEMA machine, we recorded **6,232 responses from Opus 5.6, with 0 filter warnings and 0 switches to an older model**. Of those, 5,313 were responses across 563 sessions and 919 came from subagents Claude Code starts to divide up the work. For comparison, the program found 21 other warnings and errors over the same period and the one manual switch made with `/model`. Each response and each error count once, even when resuming a conversation copies the log entry. The data covers coding and content work on one machine. **The sample is too narrow to generalize**, and it gives no insight into what people working in biology, mathematics, or security experience. Some automated tasks on that machine run without saving a log and were not counted.
 
 ## See also
 

@@ -66,7 +66,7 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### Límites
 
-- Solo revisa los registros de tu equipo. Las conversaciones del sitio web y del celular quedan fuera, y Claude Code borra los registros antiguos.
+- Solo revisa los registros de tu equipo. Las conversaciones del sitio web y del celular quedan fuera, y Claude Code borra los registros antiguos. Las sesiones automáticas abiertas con `--no-session-persistence` no guardan registro y tampoco entran.
 - No encontramos ningún aviso real del filtro en este equipo. La detección solo se probó con casos preparados a partir de la documentación y del texto del propio programa.
 - Las 31 pruebas cubren la detección de avisos, la ausencia de falsos positivos, el cambio automático y manual de modelo, las frases citadas, los agentes auxiliares, las sesiones reanudadas, el período, los archivos dañados, la privacidad y la función de la API.
 
@@ -83,7 +83,7 @@ Ningún paso usa IA. Si pegas la instrucción de arriba en tu IA, se consume par
 
 ## Qué se midió
 
-Entre el 21/12/2026 a las 22:30 y el 23/12/2026 a las 22:12, en un equipo de INEMA: **6232 respuestas de Opus 5.6, con 0 avisos del filtro y 0 cambios a un modelo más antiguo**. Hubo 5313 respuestas en 563 sesiones y 919 de agentes auxiliares, que Claude Code abre para repartir el trabajo. Como referencia, en el mismo período el programa encontró otros 21 avisos y errores, además del único cambio hecho a mano con `/model`. Cada respuesta y cada error se cuentan una sola vez, incluso cuando una conversación reanudada copia el registro. Los datos corresponden a tareas de programación y creación de contenido en un solo equipo. **La muestra no es representativa** y no dice nada sobre quienes trabajan en biología, matemáticas o seguridad.
+Entre el 21/12/2026 a las 22:30 y el 23/12/2026 a las 22:12, en un equipo de INEMA: **6232 respuestas de Opus 5.6, con 0 avisos del filtro y 0 cambios a un modelo más antiguo**. Hubo 5313 respuestas en 563 sesiones y 919 de agentes auxiliares, que Claude Code abre para repartir el trabajo. Como referencia, en el mismo período el programa encontró otros 21 avisos y errores, además del único cambio hecho a mano con `/model`. Cada respuesta y cada error se cuentan una sola vez, incluso cuando una conversación reanudada copia el registro. Los datos corresponden a tareas de programación y creación de contenido en un solo equipo. **La muestra no es representativa** y no dice nada sobre quienes trabajan en biología, matemáticas o seguridad. Parte de las tareas automáticas de ese equipo se ejecuta sin guardar registro y quedó fuera de la cuenta.
 
 ## Consulta también
 

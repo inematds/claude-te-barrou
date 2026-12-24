@@ -66,7 +66,7 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### Limites
 
-- Só vê os registros deste computador. Conversas do site e do celular ficam de fora, e o Claude Code apaga registros antigos.
+- Só vê os registros deste computador. Conversas do site e do celular ficam de fora, e o Claude Code apaga registros antigos. Sessão automática aberta com `--no-session-persistence` não grava registro e também não entra.
 - Não encontramos nenhum aviso real do filtro nesta máquina. A detecção foi testada só com casos plantados, feitos a partir da documentação e do texto do próprio programa.
 - Os testes (31) cobrem: acha o aviso, não acha onde não há, troca automática, troca à mão, frase citada, agente auxiliar, sessão retomada, período, arquivo quebrado, privacidade e a função da API.
 
@@ -83,7 +83,7 @@ Nenhum passo usa IA. Se você colar o pedido acima na sua IA, ela gasta a cota d
 
 ## O que foi medido
 
-Entre 21/12/2026 às 22h30 e 23/12/2026 às 22h12, numa máquina do INEMA: **6.232 respostas do Opus 5.6, com 0 avisos do filtro e 0 trocas para modelo mais antigo**. Foram 5.313 respostas em 563 sessões e 919 de agentes auxiliares, que o Claude Code abre para dividir o trabalho. Para comparar, o programa achou no mesmo período 21 outros avisos e erros e a única mudança feita à mão com `/model`. Cada resposta e cada erro contam uma vez, mesmo quando uma conversa retomada copia o registro. É uso de programação e conteúdo, em uma máquina. **Não é amostra geral** e não diz nada sobre quem trabalha com biologia, matemática ou segurança.
+Entre 21/12/2026 às 22h30 e 23/12/2026 às 22h12, numa máquina do INEMA: **6.232 respostas do Opus 5.6, com 0 avisos do filtro e 0 trocas para modelo mais antigo**. Foram 5.313 respostas em 563 sessões e 919 de agentes auxiliares, que o Claude Code abre para dividir o trabalho. Para comparar, o programa achou no mesmo período 21 outros avisos e erros e a única mudança feita à mão com `/model`. Cada resposta e cada erro contam uma vez, mesmo quando uma conversa retomada copia o registro. É uso de programação e conteúdo, em uma máquina. **Não é amostra geral** e não diz nada sobre quem trabalha com biologia, matemática ou segurança. Parte das tarefas automáticas dessa máquina roda sem gravar registro e ficou de fora da conta.
 
 ## Veja também
 
