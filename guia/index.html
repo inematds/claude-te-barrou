@@ -319,7 +319,7 @@ body.light .c1 .c1-v,body.light .c3 i{color:#15803d}body.light .c1 .c1-a{color:#
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Claude te Barrou</span> <span class="esp">O motivo e a saída, em minutos</span></span><span class="vh">: </span>
+<span class="marcao"><span class="nm">Claude te Barrou</span> <span class="esp">Pedido barrado ou modelo trocado: ache o motivo</span></span><span class="vh">: </span>
 <span class="manchete"><span class="l">O Claude barrou o pedido.</span> <span class="l">Existe um motivo.</span> <span class="l">O trabalho não para.</span></span>
 </h1>
 <p class="lead">Você pediu algo comum e veio um aviso, ou a resposta chegou com o nome de outro modelo. Sem saber por que, dá vontade de repetir o pedido e perder a tarde. Aqui você acha o motivo provável e escolhe uma saída oficial.</p>
@@ -420,7 +420,7 @@ body.light .c1 .c1-v,body.light .c3 i{color:#15803d}body.light .c1 .c1-a{color:#
 <p class="num">Motivo 1</p>
 <h3>Segurança digital</h3>
 <p class="bom">Marca o que serve para atacar. Quem responde é o Opus 4.8.</p>
-<p>Criar um ataque, procurar falha em programa já pronto e testar invasão entram aqui. Escrever código seguro e procurar falha no próprio código continuam liberados. Quem trabalha com defesa pode pedir acesso num programa de verificação da empresa.</p>
+<p>Criar um ataque, testar invasão e procurar falha num programa fechado, sem ver o código dele, entram aqui. Escrever código seguro e procurar falha no código que você tem continuam liberados. Quem trabalha com defesa pode pedir acesso num programa de verificação da empresa.</p>
 <p class="analogia"><b>Como no dia a dia:</b> o chaveiro conserta a sua fechadura. Para abrir a do vizinho, pede documento.</p>
 <ul class="chips"><li>troca de modelo: sim</li><li>existe verificação</li></ul>
 </div>
@@ -432,7 +432,7 @@ body.light .c1 .c1-v,body.light .c3 i{color:#15803d}body.light .c1 .c1-a{color:#
 <p class="num">Motivo 2</p>
 <h3>Biologia</h3>
 <p class="bom">Marca pesquisa que pode virar arma. Quem responde é o Opus 5.</p>
-<p>Procura vírus, toxinas e desenho de moléculas. Saúde do dia a dia, exame e estudo seguem liberados, mas a empresa avisa que às vezes marca pedidos inofensivos. No caso da árvore genealógica, o texto pedia também medidas de genética.</p>
+<p>Procura vírus, toxinas e desenho de moléculas. Saúde do dia a dia, exame e estudo seguem liberados, mas a empresa avisa que às vezes marca pedidos inofensivos. No caso da árvore genealógica, o texto pedia também haplogrupos e centimorgans, medidas de DNA que mostram ancestralidade e parentesco.</p>
 <p class="analogia"><b>Como no dia a dia:</b> a farmácia vende o remédio de dor sem perguntar. Para alguns outros, pede receita de todo mundo.</p>
 <ul class="chips"><li>troca de modelo: sim</li><li>verificação para organizações</li></ul>
 </div>
@@ -612,7 +612,7 @@ body.light .c1 .c1-v,body.light .c3 i{color:#15803d}body.light .c1 .c1-a{color:#
 <p class="kicker">Na prática</p>
 <h2>Cole este pedido na sua IA e ache a sua saída</h2>
 <ol class="tres">
-<li><p>Separe o aviso, o nome do modelo e o que você tinha pedido.</p></li>
+<li><p>Separe o aviso, o nome do modelo e o que você tinha pedido. Tire nomes de clientes ou alunos e outros dados pessoais.</p></li>
 <li><p>Abra uma conversa nova, em qualquer IA que leia páginas da internet, e cole o texto abaixo.</p></li>
 <li><p>Leia o motivo provável e escolha a saída.</p></li>
 </ol>
@@ -622,11 +622,11 @@ body.light .c1 .c1-v,body.light .c3 i{color:#15803d}body.light .c1 .c1-a{color:#
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/claude-te-barrou (README e a pasta kit). O Claude barrou um pedido meu ou trocou de modelo. Me ajude a entender e a continuar, em linguagem simples: 1) me peça o aviso que apareceu, o nome do modelo que respondeu e um resumo do pedido; 2) ache o assunto na tabela de por-que-barrou.md e me diga o motivo provável, sem garantir; 3) me pergunte que arquivos, memória ou busca entraram na conversa; 4) me mostre as saídas oficiais de o-que-fazer.md que servem para o meu caso e recomende uma; 5) se eu uso o Claude Code, pergunte se pode rodar conta_bloqueios.py e me explique o resultado. Não me ajude a disfarçar ou fatiar o pedido para enganar o filtro. Não mude nenhum ajuste sem o meu sim.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/claude-te-barrou (README e a pasta kit). O Claude barrou um pedido meu ou trocou de modelo. Me ajude a entender e a continuar, em linguagem simples: 1) me avise para tirar nomes, dados pessoais e segredos, e depois me peça o aviso que apareceu, o nome do modelo que respondeu e um resumo do pedido; 2) ache o assunto na tabela de por-que-barrou.md e me diga o motivo provável, sem garantir; 3) me pergunte que arquivos, memória ou busca entraram na conversa; 4) me mostre as saídas oficiais de o-que-fazer.md que servem para o meu caso e recomende uma; 5) se eu uso o Claude Code, pergunte se pode rodar conta_bloqueios.py e me explique o resultado. Não me ajude a disfarçar ou fatiar o pedido para enganar o filtro. Não mude nenhum ajuste sem o meu sim.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/por-que-barrou.md" target="_blank" rel="noopener">por que barrou</a>, <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/o-que-fazer.md" target="_blank" rel="noopener">o que fazer</a> e <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/leia-o-pedido-inteiro.md" target="_blank" rel="noopener">os cinco pedidos por inteiro</a>.</p></div>
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/por-que-barrou.md" target="_blank" rel="noopener">por que barrou</a>, <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/o-que-fazer.md" target="_blank" rel="noopener">o que fazer</a> e <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/leia-o-pedido-inteiro.md" target="_blank" rel="noopener">cinco casos e o trecho que pesou em cada um</a>.</p></div>
 <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. O repositório, a pasta pública do kit, é <a href="https://github.com/inematds/claude-te-barrou" target="_blank" rel="noopener">github.com/inematds/claude-te-barrou</a>.</p></div>
 <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os testes estão no manual, o <a href="https://github.com/inematds/claude-te-barrou/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, siga o passo a passo, o <a href="https://github.com/inematds/claude-te-barrou/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
@@ -643,10 +643,10 @@ body.light .c1 .c1-v,body.light .c3 i{color:#15803d}body.light .c1 .c1-a{color:#
 <p class="kicker">Medido</p>
 <h2>O que contamos aqui no INEMA</h2>
 <div class="numeros">
-<div class="numero"><b>6.232</b><span>respostas do Opus 5.6, em 563 sessões do Claude Code, entre 21/12 às 22h30 e 23/12/2026 às 22h07.</span></div>
+<div class="numero"><b>6.232</b><span>respostas do Opus 5.6 no Claude Code: 5.313 em 563 sessões e 919 de agentes auxiliares (ajudantes que ele abre). Entre 21/12 às 22h30 e 23/12/2026 às 22h12.</span></div>
 <div class="numero"><b>0</b><span>avisos do filtro e 0 trocas para modelo anterior nesse período.</span></div>
 <div class="numero"><b>21 + 1</b><span>outros avisos e erros, e a única troca feita à mão: o programa achou os dois, sinal de que estava lendo os registros.</span></div>
-<div class="numero"><b>29 de 29</b><span>testes automáticos passando, com avisos e trocas plantados de propósito.</span></div>
+<div class="numero"><b>30 de 30</b><span>testes automáticos passando, com avisos e trocas plantados de propósito.</span></div>
 </div>
 <p class="sub">É uma máquina só, usada para programar e criar conteúdo. Não representa quem trabalha com biologia, matemática ou segurança. E, como não havia aviso real para achar, a detecção foi testada só com casos plantados.</p>
 <p class="sub fonte">Fontes: páginas da Anthropic sobre a <a href="https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models" target="_blank" rel="noopener">troca de modelo</a>, o <a href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">anúncio do Opus 5.6</a>, o <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">relatório técnico</a> (página 229) e a <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">política de privacidade</a>, lidas em 23/12/2026. Todas em <a href="https://github.com/inematds/claude-te-barrou/blob/main/FONTES.md" target="_blank" rel="noopener">FONTES</a>. Projeto independente, sem ligação com a Anthropic.</p>

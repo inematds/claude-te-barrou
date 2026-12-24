@@ -1,6 +1,6 @@
-# Leia o pedido inteiro
+# Leia o pedido inteiro: cinco casos e o trecho que pesou
 
-Cinco pedidos circularam em dezembro de 2026 como prova de que o Opus 5.6 barra "coisa comum". **O teste é de outra pessoa, no Claude Code; nós não o repetimos.** Lemos o texto completo de cada um, e a história muda.
+Cinco pedidos circularam em dezembro de 2026 como prova de que o Opus 5.6 barra "coisa comum". **O teste é de outra pessoa, no Claude Code; nós não o repetimos.** Lemos o texto completo de cada um, e a história muda. Aqui vai o resumo de cada pedido e o trecho que explica a marcação.
 
 | O pedido, resumido | O que mais estava escrito | O que o filtro marcou |
 |---|---|---|

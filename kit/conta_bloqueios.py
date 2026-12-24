@@ -84,7 +84,7 @@ def arquivos(pasta, desde):
 
 
 def contar(pasta, desde=None, ate=None):
-    r = {"arquivos": 0, "sessoes": 0, "sessoes_por_modelo": Counter(), "respostas": Counter(),
+    r = {"arquivos": 0, "sessoes": 0, "sessoes_por_modelo": Counter(), "respostas": Counter(), "respostas_auxiliares": Counter(),
          "avisos": [], "outros_erros": 0, "trocas_registradas": [], "outro_modelo": [],
          "possiveis_trocas": [], "trocas_a_mao": 0, "linhas_ilegiveis": 0}
     ids, uuids = set(), set()
@@ -152,6 +152,8 @@ def contar(pasta, desde=None, ate=None):
                         modelos_da_sessao.add(modelo)
                     if novo:
                         r["respostas"][modelo] += 1
+                        if ajudante:
+                            r["respostas_auxiliares"][modelo] += 1
                         pedido = nome(d.get("requestedModel"))
                         if pedido and pedido != modelo:
                             r["outro_modelo"].append({**marca, "de": pedido, "para": modelo})
@@ -178,7 +180,12 @@ def relatorio(r, desde, ate):
     local = lambda x: x.astimezone().strftime("%d/%m/%Y %H:%M")
     s = [f"Período: {local(desde) if desde else 'tudo'} até {local(ate) if ate else 'agora'}",
          f"Sessões com resposta: {br(r['sessoes'])}", "", "Respostas por modelo:"]
-    s += [f"  {m:<22} {br(n):>8}   em {br(r['sessoes_por_modelo'][m])} sessões" for m, n in r["respostas"].most_common()] or ["  nenhuma"]
+    for m, n in r["respostas"].most_common():
+        aux = r["respostas_auxiliares"][m]
+        s.append(f"  {m:<22} {br(n):>8}   {br(n - aux)} em {br(r['sessoes_por_modelo'][m])} sessões"
+                 + (f" + {br(aux)} de agentes auxiliares" if aux else ""))
+    if not r["respostas"]:
+        s.append("  nenhuma")
     s += ["", f"Avisos do filtro:            {br(len(r['avisos']))}",
           f"Trocas registradas:          {br(len(r['trocas_registradas']))}",
           f"Respostas de outro modelo:   {br(len(r['outro_modelo']))}",

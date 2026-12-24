@@ -9,6 +9,8 @@ flowchart LR
   A[Aviso ou outro modelo] --> B[Achar o assunto]
   B --> C[Ver o que mais foi lido]
   C --> D{É da área filtrada?}
+  D -->|imagem ou cópia do raciocínio| H[Editar ou recomeçar sem isso]
+  H --> G
   D -->|não| E[Explicar melhor e reenviar]
   D -->|sim| F[Modelo anterior ou verificação]
   E --> G[Contar e registrar]
@@ -27,7 +29,7 @@ claude-te-barrou/
 ├── kit/
 │   ├── por-que-barrou.md          assunto, motivo e destino
 │   ├── o-que-fazer.md             as saídas oficiais
-│   ├── leia-o-pedido-inteiro.md   cinco casos lidos por inteiro
+│   ├── leia-o-pedido-inteiro.md   cinco casos e o trecho que pesou
 │   ├── regras-para-o-agente.md    três regras para colar
 │   ├── para-quem-usa-api.md       sistemas com a API
 │   └── conta_bloqueios.py         o contador

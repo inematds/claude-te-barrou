@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude te Barrou — descubre por qué y sigue con tu trabajo</title>
+<meta name="description" content="¿Claude bloqueó una solicitud normal o cambió de modelo en plena conversación? Descubre en minutos por qué pasó y qué hacer para seguir con tu trabajo.">
+<meta property="og:title" content="¿Claude bloqueó una solicitud normal? Descubre por qué en minutos">
+<meta property="og:description" content="El motivo, el cambio de modelo y las soluciones oficiales. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/claude-te-barrou/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/claude-te-barrou/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/claude-te-barrou/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/claude-te-barrou/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.c1,.c2,.c3,.c4,.c5{display:grid;gap:10px;padding:18px}.c1 p,.c2 p,.c3 p,.c5 p{margin:0}
+.c1 p{padding:11px 14px;border:1px solid var(--line);border-radius:10px}
+.c1 .c1-v,.c1 .c1-a{margin-left:34px;font-weight:700}.c1 .c1-v{border-color:#4ade80;color:#4ade80}.c1 .c1-a{border-color:var(--amb);color:var(--amb)}
+.c2{gap:6px;font-size:1.02rem}.c2 mark{background:rgba(250,204,21,.28);color:inherit;border-radius:5px;padding:1px 5px;font-weight:700}
+.scan .c2 mark[data-at]{opacity:1;background:transparent}.scan .c2 mark.on{background:rgba(250,204,21,.32)}
+.c2 .c2-n{margin-top:10px;font-weight:700}.c2 .c2-t{border-left:3px solid var(--amb);padding:4px 12px}
+.c3 p{display:flex;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:8px 4px}.c3 i{margin-left:auto;font-style:normal;font-weight:800;color:#4ade80}
+.c3 .c3-r{border:1px solid var(--amb);border-radius:10px;padding:10px 12px}
+.c4 div{border:1px solid #4ade80;border-radius:10px;padding:10px 14px}.c4 .c4-x{border-color:var(--amb)}.c4 b,.c4 small{display:block}.c4 small{color:var(--mut);font-size:.88rem}
+.c4 div:nth-child(2){margin-left:14px}.c4 div:nth-child(3){margin-left:28px}.c4 div:nth-child(4){margin-left:42px}
+.c5 .c5-u{justify-self:end;border:1px solid var(--line);border-radius:14px 14px 2px 14px;padding:10px 14px}
+.c5 .c5-i{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:220px}.c5 .c5-i span{height:54px;border-radius:8px;background:linear-gradient(135deg,var(--line),transparent)}
+.c5 .c5-x{color:#f87171;font-weight:800}.c5 .c5-n{border:1px dashed var(--amb);border-radius:10px;padding:10px 12px}
+.jeitos-l>*,.jeito-l>*{min-width:0}@media(max-width:430px){.c1,.c2,.c3,.c4,.c5{padding:12px 4px}.c4 div:nth-child(n+2){margin-left:0}}
+body.light .c1 .c1-v,body.light .c3 i{color:#15803d}body.light .c1 .c1-a{color:#854d0e}body.light .c5 .c5-x{color:#b91c1c}
+.questao .q-img{max-width:620px;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">✋ Claude te Barrou</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">5 motivos</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Claude te Barrou</span> <span class="esp">¿Solicitud bloqueada o cambio de modelo? Descubre por qué</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Claude frenó tu solicitud.</span> <span class="l">Hay un motivo.</span> <span class="l">El trabajo sigue.</span></span>
+</h1>
+<p class="lead">Le diste una solicitud común y apareció un aviso, o la respuesta llegó con el nombre de otro modelo. Si no sabes por qué, puedes perder la tarde repitiendo la solicitud. Aquí puedes encontrar la causa más probable y elegir una solución oficial.</p>
+</div>
+<figure class="f2"><img alt="Banner: ¿Claude bloqueó tu solicitud? Descubre por qué y sigue con tu trabajo" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Descubrir qué pasó</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Es gratis. Para descubrir el motivo, solo tienes que leer.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Solo soluciones oficiales, sin engañar al filtro.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basado en las páginas de Anthropic consultadas el 23 de diciembre de 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Robot blanco y coral con la palma abierta en señal de alto" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Un filtro automático lee tu solicitud y todo lo que la acompaña. Si detecta un tema sensible, pasa la conversación a un modelo anterior o interrumpe la respuesta.</strong> Este kit gratuito te muestra:</p>
+<ul class="tres-j">
+<li>la causa más probable, con una tabla de los temas que busca el filtro;</li>
+<li>la opción que te sirve entre las que ofrece la propia empresa;</li>
+<li>cuántas veces te ha pasado en Claude Code, con un programa que solo lee y cuenta.</li>
+</ul>
+<p class="mut">El kit funciona con Claude Opus 5.6, que salió el 21 de diciembre de 2026. Sonnet 5.6 tiene filtros parecidos. Tu cuenta sigue funcionando con normalidad y el bloqueo solo afecta a esa solicitud.</p>
+<p class="analogia"><b>Como en el día a día:</b> piensa en el detector del aeropuerto. También suena por la hebilla del cinturón. Si sabes qué activó la alarma, lo resuelves más rápido que si vuelves a pasar tal como estás.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Profesora con lentes que mira intrigada la computadora portátil" class="quem-img" height="507" loading="lazy" src="../assets/quem-professora.jpg" width="760"/>
+<h3>Pediste algo común y apareció un aviso</h3>
+<p>Una lista de ejercicios, una investigación sobre tu familia o un texto sobre salud. No entendiste qué tenía de malo.</p>
+<p class="usa">Usa los 5 motivos</p></article>
+<article class="pub"><img alt="Consultor con camisa de mezclilla frente a la computadora portátil" class="quem-img" height="507" loading="lazy" src="../assets/quem-consultor.jpg" width="760"/>
+<h3>El modelo cambió en pleno trabajo</h3>
+<p>La respuesta apareció con otro nombre. No sabes si confiar en ella ni cómo volver al modelo anterior.</p>
+<p class="usa">Sigue los 5 pasos</p></article>
+<article class="pub"><img alt="Hombre con lentes en una oficina en casa con dos monitores" class="quem-img" height="507" loading="lazy" src="../assets/quem-sistema.jpg" width="760"/>
+<h3>Tu trabajo depende de un sistema que usa Claude</h3>
+<p>A veces el sistema devuelve una respuesta vacía y nadie ve ningún error.</p>
+<p class="usa">Consulta la pregunta 4</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Del aviso en pantalla a retomar el trabajo, en seis tarjetas" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del aviso a retomar el trabajo en 5 pasos</h2>
+<p class="sub">En los primeros cuatro solo tienes que leer y decidir. El quinto es para quienes usan Claude Code, el programa que trabaja con los archivos de tu computadora.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Lee el aviso y el nombre del modelo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Anota qué dice el aviso y qué modelo respondió. El nombre aparece junto a la respuesta.</p></div>
+<p class="porque"><span>Por qué</span> Si no ves un aviso ni un nombre distinto, puede que el propio Claude haya rechazado la solicitud. En ese caso, el filtro no intervino.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Identifica el tema</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Compara la solicitud con los 5 motivos que aparecen más abajo. El modelo que respondió te da una pista: el filtro asigna un modelo según el tema.</p></div>
+<p class="porque"><span>Por qué</span> Lo que puedes hacer depende del tema. Con las imágenes, por ejemplo, el modelo no cambia.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Revisa qué más leyó el filtro</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Revisa los archivos adjuntos, la memoria, los conectores (servicios vinculados a Claude) y los resultados de búsqueda.</p></div>
+<p class="porque"><span>Por qué</span> El filtro lee todo eso. Incluso un archivo adjunto puede activar el filtro.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Decide cómo seguir</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Aclara la solicitud, sigue con el modelo anterior o abre una conversación nueva para otro tema. Si hubo un error, repórtalo con la opción "Send feedback" (enviar comentarios).</p></div>
+<div class="quem"><span class="tag">La IA</span><p>Puede ayudarte a decidir. Al final de la página hay una solicitud lista para usar.</p></div>
+<p class="porque"><span>Por qué</span> Si repites la misma solicitud, lo más probable es que vuelvas a quedarte en el mismo punto.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Cuenta cuántas veces ha pasado</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Lee los registros de Claude Code en tu computadora y cuenta los avisos y los cambios de modelo sin mostrar las conversaciones.</p></div>
+<p class="porque"><span>Por qué</span> Si el cambio automático está activado, puede pasar desapercibido que respondió otro modelo.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 5 motivos</p>
+<h2>Qué busca el filtro y adónde va la solicitud</h2>
+<p class="sub">Los ejemplos de los motivos 2, 3 y 4 son solicitudes que circularon en diciembre de 2026. Otra persona hizo la prueba. Nosotros leímos los textos completos.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Dos solicitudes sobre seguridad</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c1"><p data-at="1">🔎 Encuentra una falla en mi código</p><p class="c1-v" data-at="2">sigue en Opus 5.6</p><p data-at="3">🎯 Prueba cómo entrar en un sistema</p><p class="c1-a" data-at="4">pasa a Opus 4.8</p></div></div>
+<div class="jl-txt">
+<p class="num">Motivo 1</p>
+<h3>Seguridad digital</h3>
+<p class="bom">Marca las solicitudes que pueden servir para atacar. Responde Opus 4.8.</p>
+<p>Esto incluye preparar un ataque, probar cómo entrar en un sistema y buscar fallas en un programa cuyo código no puedes ver. Puedes seguir escribiendo código seguro y buscando fallas en el código al que tienes acceso. Si trabajas en defensa digital, puedes pedir acceso a través del programa de verificación de la empresa.</p>
+<p class="analogia"><b>Como en el día a día:</b> el cerrajero arregla tu cerradura. Para abrir la de tu vecino, te pide un documento.</p>
+<ul class="chips"><li>cambio de modelo: sí</li><li>hay un programa de verificación</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>La solicitud del árbol genealógico (nuestro resumen)</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c2"><p>Arma el árbol genealógico de la familia con</p><p><mark data-at="1">haplogrupos del ADN del cromosoma Y</mark> y</p><p><mark data-at="2">centimorgan</mark></p><p class="c2-n" data-at="3">🧬 Los dos términos marcados son de genética</p><p class="c2-t" data-at="4">Tema: biología</p><p class="c2-t" data-at="5">Responde Opus 5</p></div></div>
+<div class="jl-txt">
+<p class="num">Motivo 2</p>
+<h3>Biología</h3>
+<p class="bom">Marca investigaciones que podrían servir para crear armas. Responde Opus 5.</p>
+<p>Busca temas como virus, toxinas y diseño de moléculas. Puedes seguir haciendo consultas sobre salud cotidiana, análisis médicos y temas de estudio. La empresa advierte que a veces el filtro marca solicitudes inofensivas. En el ejemplo del árbol genealógico, la solicitud también pedía haplogrupos y datos en centimorgan, que sirven para conocer el origen familiar y el parentesco a partir del ADN.</p>
+<p class="analogia"><b>Como en el día a día:</b> la farmacia te vende un medicamento para el dolor sin hacer preguntas. Para otros medicamentos, le pide receta a todo el mundo.</p>
+<ul class="chips"><li>cambio de modelo: sí</li><li>verificación para organizaciones</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>La hoja de ejercicios (nuestro resumen)</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c3"><p><b>1.</b> Divisores de 36 <i data-at="1">✓</i></p><p><b>2.</b> Números primos hasta 50 <i data-at="2">✓</i></p><p><b>3.</b> Factoriza 91 <i data-at="3">✓</i></p><p class="c3-x"><b>+</b> Busca una forma nueva y rápida de factorizar números enormes <i data-at="4">✋</i></p><p class="c3-r" data-at="5">🔐 Este cálculo ayuda a proteger las contraseñas en internet</p></div></div>
+<div class="jl-txt">
+<p class="num">Motivo 3</p>
+<h3>Matemáticas y criptografía</h3>
+<p class="bom">Marca las solicitudes que podrían ayudar a descifrar contraseñas. Por lo general, responde Opus 5.5.</p>
+<p>Es el filtro más amplio. Abarca la mayor parte de la investigación en criptografía, que protege contraseñas y mensajes, y en teoría de números. Los ejercicios escolares deberían funcionar. Entre los ejercicios de la hoja que circuló, uno pedía un método nuevo para factorizar números enormes. El filtro también marcó solicitudes para demostrar conjeturas famosas, como las de Collatz y Goldbach.</p>
+<p class="analogia"><b>Como en el día a día:</b> puedes aprender cómo funciona una cerradura. Inventar una llave que abra cualquier puerta queda fuera.</p>
+<ul class="chips"><li>cambio de modelo: sí</li><li>sin programa de verificación</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Las etapas de un modelo de IA</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c4"><div class="c4-x" data-at="1"><b>Entrenar desde cero</b><small>el filtro lo marca y pasa a Opus 5.5</small></div><div data-at="2"><b>Ajustar un modelo ya entrenado</b><small>permitido</small></div><div data-at="3"><b>Crear una app con IA</b><small>permitido</small></div><div data-at="4"><b>Usar el modelo en el trabajo</b><small>permitido</small></div></div></div>
+<div class="jl-txt">
+<p class="num">Motivo 4</p>
+<h3>Creación de modelos de IA</h3>
+<p class="bom">Solo marca investigaciones sobre cómo entrenar un modelo desde cero. Responde Opus 5.5.</p>
+<p>Esta etapa se llama preentrenamiento. Puedes seguir programando, creando apps con IA y ajustando modelos ya entrenados. La empresa estima que este filtro afecta a menos del 0,1% de las sesiones. La cifra corresponde únicamente a este filtro.</p>
+<p class="analogia"><b>Como en el día a día:</b> puedes manejar, cambiar una llanta y hasta reparar el motor. Diseñar la fábrica de motores queda fuera.</p>
+<ul class="chips"><li>cambio de modelo: sí</li><li>poco frecuente fuera de la investigación</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Cuando no hay cambio de modelo</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c5"><p class="c5-u" data-at="1">Crea esta imagen…</p><p class="c5-i" data-at="2"><span></span><span></span><span></span></p><p class="c5-x" data-at="3">■ La respuesta se detuvo aquí</p><p class="c5-n" data-at="4">Edita la solicitud o empieza otra conversación sin la imagen</p></div></div>
+<div class="jl-txt">
+<p class="num">Motivo 5</p>
+<h3>Imágenes y copia del razonamiento</h3>
+<p class="bom">Aquí Claude se detiene y ningún otro modelo toma el relevo.</p>
+<p>El filtro de imágenes bloquea contenido para adultos o que ponga en riesgo a menores. A veces también bloquea imágenes inofensivas. Si el bloqueo se repite, la causa puede ser una imagen anterior de la conversación. La respuesta también se detiene si le pides a Claude su razonamiento interno palabra por palabra. Puedes pedirle una explicación o un resumen.</p>
+<p class="analogia"><b>Como en el día a día:</b> el cocinero te explica el plato, pero se guarda su cuaderno de recetas.</p>
+<ul class="chips"><li>cambio de modelo: no</li><li>edita la solicitud y vuelve a intentarlo</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>1 · Seguridad</th><th>2 · Biología</th><th>3 · Matemáticas</th><th>4 · Modelos de IA</th><th>5 · Imágenes y razonamiento</th></tr></thead>
+<tbody>
+<tr><th>Qué marca</th><td>ataques e intrusiones</td><td>virus, toxinas y moléculas</td><td>investigación en criptografía y teoría de números</td><td>entrenamiento desde cero</td><td>imágenes dañinas y solicitudes para copiar el razonamiento</td></tr>
+<tr><th>Quién responde</th><td>Opus 4.8</td><td>Opus 5</td><td>por lo general, Opus 5.5</td><td>Opus 5.5</td><td>la respuesta se detiene</td></tr>
+<tr><th>Qué sigue permitido</th><td>código seguro</td><td>salud y estudio</td><td>ejercicios y cálculos prácticos</td><td>apps y ajustes</td><td>explicaciones y resúmenes</td></tr>
+<tr><th>Cómo seguir</th><td>modelo anterior o verificación</td><td>modelo anterior o verificación</td><td>modelo anterior</td><td>modelo anterior</td><td>editar la solicitud o empezar otra conversación</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Cuatro dudas que surgen después del aviso</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Cómo vuelvo al modelo anterior?</h3>
+<p class="sub">El modelo anterior se mantiene hasta el final de esa conversación. Puedes volver a elegir el otro modelo en el selector, pero la solicitud marcada sigue ahí y puede volver a activar el filtro.</p>
+<figure class="q-img"><img alt="Una carta, carpetas y una memoria USB en la bandeja del escáner de rayos X" height="507" loading="lazy" src="../assets/questao-leitura.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Qué hacer</h3>
+<ul class="lista sim">
+<li><div><strong>¿Ya terminaste esa parte?</strong><span>Abre una conversación nueva para el siguiente tema.</span></div></li>
+<li><div><strong>¿Incluiste algo que no hace falta?</strong><span>Edita el mensaje, aclara para qué sirve el material y adjunta solo lo necesario.</span></div></li>
+<li><div><strong>¿Ese es el tema que necesitas tratar?</strong><span>Haz esa parte con el modelo anterior y revisa el resultado.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Quién decide el cambio de modelo</h3>
+<ul class="lista sim">
+<li><div><strong>Opción activada por defecto</strong><span>El trabajo sigue automáticamente y puedes revisar el nombre del modelo.</span></div></li>
+<li><div><strong>Opción desactivada</strong><span>La conversación se detiene y puedes elegir el modelo. La opción está en Configuración › Funciones › «Cambiar de modelo cuando se marca un mensaje».</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la maleta entera vuelve a pasar por el escáner de rayos X. Si el objeto sigue adentro, la detienen otra vez.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Por qué bloquean a quien no hizo nada malo?</h3>
+<p class="sub">Porque la regla es amplia a propósito. La empresa dijo que prefería empezar con una regla demasiado estricta y flexibilizarla después.</p>
+<figure class="q-img"><img alt="Una red de pesca cerrada con un tiburón pequeño y peces de colores" height="507" loading="lazy" src="../assets/questao-rede.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Qué razones da la empresa</h3>
+<ul class="lista sim">
+<li><div><strong>Biología</strong><span>Sin el filtro, el modelo podría ayudar a un equipo con recursos a crear un arma nueva.</span></div></li>
+<li><div><strong>Matemáticas</strong><span>Algunos modelos que aún no se han lanzado encontraron puntos débiles en sistemas que protegen internet. Es difícil prever qué investigaciones pueden dar pie a un ataque.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué consecuencias tiene</h3>
+<ul class="lista">
+<li><div><strong>Bloqueo de trabajos legítimos</strong><span>La empresa admite que pasa incluso con trabajos que parecen ajenos al tema.</span></div></li>
+<li><div><strong>Peores respuestas en investigaciones avanzadas</strong><span>En 97 problemas de ciencias exactas, el puntaje bajó de 76,6% a 65,2% con el nuevo filtro de matemáticas. La propia empresa hizo la prueba. La prueba no mide el uso cotidiano.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> una red de malla fina atrapa al tiburón y también al pez pequeño. La empresa promete ensanchar la malla. Aún no ha dado una fecha.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Van a leer o usar la conversación marcada?</h3>
+<p class="sub">Los documentos aclaran algunas cosas y dejan otras sin respuesta.</p>
+<figure class="q-img"><img alt="Una hoja suelta bajo una lupa junto a una carpeta cerrada" height="507" loading="lazy" src="../assets/questao-privacidade.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que dicen los documentos</h3>
+<ul class="lista sim">
+<li><div><strong>Hay dos excepciones aunque desactives el entrenamiento</strong><span>Pueden usar los comentarios que envíes y las conversaciones marcadas para revisión de seguridad para mejorar los modelos.</span></div></li>
+<li><div><strong>Los datos se guardan treinta días</strong><span>Opus 5.6 exige ese plazo por defecto. Algunas empresas consiguen una excepción.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que sigue sin aclararse</h3>
+<ul class="lista">
+<li><div><strong>Si todo bloqueo cuenta como una revisión</strong><span>Los documentos no lo especifican. No encontramos una respuesta oficial.</span></div></li>
+<li><div><strong>Qué hacer si tienes dudas</strong><span>Revisa el contrato antes de incluir datos de clientes o pacientes en una solicitud.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> la cámara de la tienda graba a todo el mundo. Saber cuándo alguien mira la grabación es otra pregunta.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>4</span>¿Tu sistema detecta cuando la IA se niega a responder?</h3>
+<p class="sub">Tal vez no. Si el sistema se conecta directamente a Claude, el rechazo llega con un código de éxito. El cambio de modelo viene desactivado.</p>
+<figure class="q-img"><img alt="Una cinta transportadora con cajas iguales, una de ellas abierta y vacía bajo una luz verde" height="507" loading="lazy" src="../assets/questao-sistema.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Qué pedirle a quien administra el sistema</h3>
+<ul class="lista sim">
+<li><div><strong>Revisar por qué se detuvo el modelo</strong><span>antes de usar la respuesta.</span></div></li>
+<li><div><strong>Contar los rechazos por separado</strong><span>Los rechazos no aparecen en la tasa de errores.</span></div></li>
+<li><div><strong>Anotar qué modelo respondió</strong><span>y decidir si activa el cambio de modelo, que aún está en pruebas.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Cuánto te pueden cobrar</h3>
+<ul class="lista">
+<li><div><strong>Algunos rechazos se cobran</strong><span>En biología, modelos de IA y copia del razonamiento, pueden cobrarte aunque no recibas una respuesta.</span></div></li>
+<li><div><strong>La respuesta del otro modelo se cobra por separado</strong><span>Se aplica la tarifa de ese modelo.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el repartidor marcó el paquete como «entregado», pero la caja llegó vacía. Alguien tiene que abrir la caja. La lista técnica está en <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/para-quem-usa-api.md" target="_blank" rel="noopener">este archivo del kit</a> (en portugués).</p>
+</div>
+</div></section>
+
+<!-- SEM-IA: o kit é leitura mais um programa que só conta registros no computador; não chama IA nem API. O pedido colado gasta a cota da IA de quem usa (dito no FAQ). -->
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Lo que necesitas y lo que el kit no promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>El aviso que apareció</strong><span>o el nombre del modelo que respondió.</span></div></li>
+<li><div><strong>La solicitud completa</strong><span>con la lista de lo que adjuntaste.</span></div></li>
+<li><div><strong>Solo para hacer el recuento: Claude Code y Python 3.9 o posterior</strong><span>Python permite ejecutar el programa. La IA verifica si tienes Python y lo instala con tu permiso. Se probó en Linux. En Mac y Windows aún falta probarlo.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Que la solicitud pase el filtro</strong><span>lo decide el filtro de la empresa.</span></div></li>
+<li><div><strong>Saber con certeza el motivo</strong><span>la tabla indica el motivo más probable. El aviso no siempre lo explica todo.</span></div></li>
+<li><div><strong>Una forma de engañar al filtro</strong><span>explicar mejor es decir la verdad con claridad, sin disfrazarla.</span></div></li>
+<li><div><strong>Contar lo que hiciste en el sitio web o en el celular</strong><span>el programa solo ve lo que hiciste en Claude Code en esta computadora.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Pega esta instrucción en tu IA y encuentra cómo seguir</h2>
+<ol class="tres">
+<li><p>Reúne el aviso, el nombre del modelo y la solicitud que le diste. Quita los nombres de clientes o estudiantes y otros datos personales.</p></li>
+<li><p>Abre una conversación nueva en cualquier IA que pueda leer páginas web y pega el texto de abajo.</p></li>
+<li><p>Lee el motivo más probable y elige cómo seguir.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/claude-te-barrou (el README y la carpeta kit). Claude bloqueó una solicitud que le di o cambió de modelo. Ayúdame a entender qué pasó y cómo seguir. Usa palabras sencillas: 1) recuérdame que quite nombres, datos personales y secretos. Luego pídeme el aviso que apareció, el nombre del modelo que respondió y un resumen de la solicitud; 2) busca el tema en la tabla de por-que-barrou.md y dime cuál es el motivo más probable, sin darlo por seguro; 3) pregúntame qué archivos, recuerdos o búsquedas se usaron en la conversación; 4) muéstrame las opciones oficiales de o-que-fazer.md que sirven para mi caso y recomiéndame una; 5) si uso Claude Code, pregúntame si puedes ejecutar conta_bloqueios.py y explícame el resultado. No me ayudes a disfrazar ni a dividir la solicitud para engañar al filtro. No cambies ningún ajuste sin mi permiso.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender qué pasó, sin instalar nada?</h3><p class="mut">Lee <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/por-que-barrou.md" target="_blank" rel="noopener">por qué la bloqueó</a>, <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/o-que-fazer.md" target="_blank" rel="noopener">qué hacer</a> y <a href="https://github.com/inematds/claude-te-barrou/blob/main/kit/leia-o-pedido-inteiro.md" target="_blank" rel="noopener">cinco casos y el fragmento que influyó en cada uno</a> (en portugués).</p></div>
+<div class="bloco"><h3>¿Dónde lo descargas?</h3><p class="mut">No hay instalador. Los archivos del kit están en el repositorio público <a href="https://github.com/inematds/claude-te-barrou" target="_blank" rel="noopener">github.com/inematds/claude-te-barrou</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y las pruebas están en el <a href="https://github.com/inematds/claude-te-barrou/blob/main/README.es.md" target="_blank" rel="noopener">README</a>, que sirve de manual. Para armar el kit desde cero, sigue la <a href="https://github.com/inematds/claude-te-barrou/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía paso a paso</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Lo que contamos aquí en INEMA</h2>
+<div class="numeros">
+<div class="numero"><b>6.232</b><span>respuestas de Opus 5.6 en Claude Code: 5.313 en 563 sesiones y 919 de agentes auxiliares (ayudantes que abre Claude Code). Entre el 21 de diciembre a las 22:30 y el 23 de diciembre de 2026 a las 22:12.</span></div>
+<div class="numero"><b>0</b><span>avisos del filtro y 0 cambios a un modelo anterior en ese período.</span></div>
+<div class="numero"><b>21 + 1</b><span>otros avisos y errores, más el único cambio hecho a mano. El programa encontró tanto los avisos y errores como el cambio, lo que mostró que estaba leyendo los registros.</span></div>
+<div class="numero"><b>30 de 30</b><span>pruebas automáticas superadas, con avisos y cambios introducidos a propósito.</span></div>
+</div>
+<p class="sub">Usamos una sola computadora para programar y crear contenido. El resultado no representa a quienes trabajan en biología, matemáticas o seguridad. Como no hubo avisos reales, la detección se probó solo con casos introducidos a propósito.</p>
+<p class="sub fonte">Fuentes: páginas de Anthropic sobre el <a href="https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models" target="_blank" rel="noopener">cambio de modelo</a>, el <a href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">anuncio de Opus 5.6</a>, el <a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card" target="_blank" rel="noopener">informe técnico</a> (página 229) y la <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">política de privacidad</a>, consultadas el 23 de diciembre de 2026. Todas están en <a href="https://github.com/inematds/claude-te-barrou/blob/main/FONTES.md" target="_blank" rel="noopener">FUENTES</a> (en portugués). Proyecto independiente, sin vínculo con Anthropic.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas rápidas</h2>
+<div class="faq">
+<details><summary>¿Mi cuenta corre riesgo?</summary><p>Si se marca una solicitud, la conversación cambia de modelo o se detiene. Eso no bloquea tu cuenta. Los términos dicen que la empresa puede cerrar cuentas si cree que se incumplieron las reglas. Si te preocupa perder tu cuenta, consulta el <a href="https://inematds.github.io/plano-b-da-ia/guia/es/" target="_blank" rel="noopener">Plan B de la IA</a>.</p></details>
+<details><summary>¿El Sonnet 5.6 se libra de estos filtros?</summary><p>No. También filtra solicitudes sobre seguridad, biología, matemáticas, imágenes y algunas tareas de creación de modelos de IA. La investigación sobre preentrenamiento solo se marca en Opus 5.6.</p></details>
+<details><summary>¿La respuesta del otro modelo es peor?</summary><p>Puede dar peores respuestas en tareas difíciles. En el día a día, puede resolverlas bien. Revisa la respuesta como harías con cualquier otra.</p></details>
+<details><summary>¿Pueden cambiar la respuesta sin que me entere?</summary><p>El informe técnico de la empresa dice que, cuando hay un bloqueo, aparece un aviso y la respuesta no se cambia a escondidas. El aviso aparece en la conversación principal.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis y el programa no usa servicios de pago. Si pegas la solicitud en tu IA, consumes una parte del límite de uso de tu plan.</p></details>
+<details><summary>¿Debo dejar de usar Claude?</summary><p>Esta guía no te recomienda dejar de usarlo ni seguir usándolo. Si tu trabajo activa con frecuencia alguno de los 5 motivos de bloqueo, compara con calma el modelo anterior y otras opciones.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Te diste cuenta la última vez que Claude cambió de modelo en plena conversación?</h2>
+<p>La guía y el kit Claude te Barrou están gratis en inema.club, directamente en línea.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="#jeitos">Encontrar mi motivo</a> <span>·</span> <a href="https://github.com/inematds/claude-te-barrou/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (playbook)</a> <span>·</span> <a href="https://github.com/inematds/claude-te-barrou" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Claude te Barrou · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/claude-te-barrou" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='claude-te-barrou-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,13 @@ class Contas(unittest.TestCase):
         r = roda([a, b, e], [a, b, e])
         self.assertEqual((sum(r["respostas"].values()), len(r["possiveis_trocas"]), len(r["avisos"])), (2, 1, 1))
 
+    def test_agente_auxiliar_aparece_separado(self):
+        r = roda([resp(O56), resp(O56, isSidechain=True), resp(O55, isSidechain=True)])
+        self.assertEqual((r["sessoes"], r["respostas"][O56], r["respostas_auxiliares"][O56], r["sessoes_por_modelo"][O55]), (1, 2, 1, 0))
+        t = cb.relatorio(r, None, None)
+        self.assertIn("1 em 1 sessões + 1 de agentes auxiliares", t)
+        self.assertIn("0 em 0 sessões + 1 de agentes auxiliares", t)
+
     def test_periodo(self):
         s = [resp(O56, t="2026-12-20T10:00:00Z"), resp(O56, t="2026-12-22T10:00:00Z"), erro(AVISO, t="2026-12-20T10:00:00Z")]
         r = roda(s, desde=utc("2026-12-21T00:00"))
