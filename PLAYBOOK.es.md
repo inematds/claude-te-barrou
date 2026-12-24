@@ -12,7 +12,7 @@ flowchart LR
   D -->|imagen o copia del razonamiento| H[Editar o volver a empezar sin eso]
   H --> G
   D -->|no| E[Explicar mejor y reenviar]
-  D -->|sí| F[Modelo anterior o verificación]
+  D -->|sí| F[Modelo más antiguo o verificación]
   E --> G[Contar y registrar]
   F --> G
 ```

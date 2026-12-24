@@ -29,7 +29,7 @@ claude-te-barrou/
 ├── kit/
 │   ├── por-que-barrou.md          topic, reason, and where to go next
 │   ├── o-que-fazer.md             official options
-│   ├── leia-o-pedido-inteiro.md   five cases and the detail that mattered
+│   ├── leia-o-pedido-inteiro.md   five cases and the detail that mattered in each
 │   ├── regras-para-o-agente.md    three rules to paste
 │   ├── para-quem-usa-api.md       systems that use the API
 │   └── conta_bloqueios.py         the counter

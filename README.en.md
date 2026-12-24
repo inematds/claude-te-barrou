@@ -58,7 +58,7 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### What each line means
 
-- **Respostas por modelo (Responses by model):** lists conversation responses separately from subagent responses. Subagent responses don’t count as sessions or as possible switches. If a subagent’s logged switch or notice appears, it is labeled `(agente auxiliar)`, meaning subagent.
+- **Respostas por modelo (Responses by model):** lists conversation responses separately from subagent responses. Subagent responses don’t count as sessions or as possible switches. If any filter warnings or logged switches came from subagents, the total says how many, as in `(1 de agentes auxiliares)` (1 from subagents); in the list of switches, the line ends with `(agente auxiliar)` (subagent).
 - **Avisos do filtro (Filter warnings):** counts errors Claude Code logged with “safeguards flagged” or responses with `stop_reason: "refusal"`. Quoting the phrase in a regular conversation won’t increment the count.
 - **Trocas registradas (Logged model switches):** Claude Code recorded a switch triggered by the filter (`model_refusal_fallback`, an event documented in the Agent SDK). We couldn’t confirm whether Claude Code also writes that event to the log file.
 - **Respostas de outro modelo (Responses from a different model):** one model received the prompt and another returned the response.

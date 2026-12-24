@@ -58,7 +58,7 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### Qué significa cada línea
 
-- **Respostas por modelo** (Respuestas por modelo): distingue las respuestas de la conversación de las de los agentes auxiliares, que no cuentan como sesiones ni como posibles cambios. Si un cambio registrado o un aviso es de un agente auxiliar, aparece marcado como `(agente auxiliar)`.
+- **Respostas por modelo** (Respuestas por modelo): distingue las respuestas de la conversación de las de los agentes auxiliares, que no cuentan como sesiones ni como posibles cambios. Si hay avisos o cambios registrados de ellos, el total indica cuántos, como en `(1 de agentes auxiliares)`; en la lista de cambios, la línea termina con `(agente auxiliar)`.
 - **Avisos do filtro** (Avisos del filtro): un error que Claude Code registró con "safeguards flagged" o una respuesta con `stop_reason: "refusal"`. Si la frase solo se cita en una conversación común, no cuenta.
 - **Trocas registradas** (Cambios registrados): Claude Code dejó constancia de que cambió de modelo por el filtro (`model_refusal_fallback`, un evento documentado en el Agent SDK. No pudimos confirmar si también aparece en el archivo de registro).
 - **Respostas de outro modelo** (Respuestas de otro modelo): la solicitud se envió a un modelo y otro respondió.

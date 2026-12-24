@@ -58,7 +58,7 @@ python3 kit/conta_bloqueios.py --dias 7
 
 ### O que cada linha quer dizer
 
-- **Respostas por modelo:** separa as da conversa das de agentes auxiliares, que não contam como sessão nem como possível troca. Se um aviso ou uma troca registrada for de um deles, aparece marcado como `(agente auxiliar)`.
+- **Respostas por modelo:** separa as da conversa das de agentes auxiliares, que não contam como sessão nem como possível troca. Se houver avisos ou trocas registradas deles, o total mostra quantos, como em `(1 de agentes auxiliares)`; na lista de trocas, a linha termina com `(agente auxiliar)`.
 - **Avisos do filtro:** erro gravado pelo Claude Code com "safeguards flagged", ou resposta com `stop_reason: "refusal"`. A frase citada numa conversa comum não conta.
 - **Trocas registradas:** o Claude Code gravou que trocou por causa do filtro (`model_refusal_fallback`, evento documentado no Agent SDK; se ele também vai para o arquivo de registro, não pudemos confirmar).
 - **Respostas de outro modelo:** o pedido foi para um modelo e a resposta veio de outro.
