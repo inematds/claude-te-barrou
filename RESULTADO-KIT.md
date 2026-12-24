@@ -1,7 +1,11 @@
 # Resultado do kit
 
-- Guia: https://inematds.github.io/claude-te-barrou/guia/ (PT) · /en/ · /es/
+- Guia: https://inematds.github.io/claude-te-barrou/guia/ (PT) · https://inematds.github.io/claude-te-barrou/guia/en/ · https://inematds.github.io/claude-te-barrou/guia/es/
 - Repositório: https://github.com/inematds/claude-te-barrou
+- Portal: `c6d923d6` (PT) e `04364296` (EN/ES); inemabuscas `4bbe8bb`; inemapro `ad684b6`
+- Telegram: INEMA.INFRA, tópico https://t.me/c/2491219310/2192 (MENU msg 2207)
+- Revisão cruzada (outra IA): PT 9, EN 10, ES 9,5
+- Vídeos: ainda não; entram depois pelas marcas VIDEOS do guia
 
 ## Número medido (use este nos textos novos)
 De 21/12/2026 às 22h30 a 23/12/2026 às 22h12, uma máquina, Claude Code: 6.232 respostas do Opus 5.6 (5.313 em 563 sessões e 919 de agentes auxiliares), 0 avisos do filtro, 0 trocas para modelo mais antigo, 21 outros avisos e erros, 1 mudança com `/model`.
